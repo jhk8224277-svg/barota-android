@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="app_name">바로타</string>
+
+  <string name="wearables_status_prefix">안경 연결: </string>
+  <string name="wearables_status_connected">연결됨 (%1$s)</string>
+  <string name="wearables_status_connecting">연결 중...</string>
+  <string name="wearables_status_disconnected">연결 안 됨</string>
+  <string name="wearables_status_error">오류: %1$s</string>
+
+  <string name="permissions_denied">권한 거부됨: %1$s — 설정에서 허용해 주세요.</string>
+
+  <string name="favorites_title">즐겨찾기</string>
+  <string name="favorites_empty">아직 즐겨찾기가 없어요 — 질문 후 "즐겨찾기 추가"를 눌러보세요</string>
+  <string name="favorite_add_button">즐겨찾기 추가</string>
+  <string name="favorite_add_success_label">즐겨찾기 추가</string>
+  <string name="favorite_add_failure_label">즐겨찾기 추가 실패</string>
+  <string name="favorite_add_failure_detail">정류장+노선번호가 모두 파싱돼야 저장 가능해요</string>
+
+  <string name="utterance_input_label">어디로 가세요?</string>
+  <string name="ask_button">질문하기</string>
+  <string name="ask_button_processing">처리 중...</string>
+  <string name="mic_button">마이크로 말하기</string>
+  <string name="mic_button_listening">듣는 중...</string>
+  <string name="assist_settings_button">전원버튼으로 바로 켜기 설정</string>
+  <string name="familiar_route_button">익숙한 길</string>
+  <string name="unfamiliar_route_button">초행길</string>
+  <string name="wake_word_start_button">바로타 상시 대기 켜기</string>
+  <string name="wake_word_stop_button">상시 대기 끄기</string>
+  <string name="wake_word_listening_status">"바로타"라고 말해보세요…</string>
+
+  <string name="wake_status_title_active">바로타 상시 대기 중</string>
+  <string name="wake_status_title_inactive">바로타가 쉬고 있어요</string>
+  <string name="wake_status_subtitle_active">"바로타야"라고 부르면 바로 안내해드려요</string>
+  <string name="wake_status_subtitle_inactive">아래 버튼으로 상시 대기를 켜보세요</string>
+  <string name="glasses_chip_connected">안경 연결됨</string>
+  <string name="glasses_chip_disconnected">안경 연결 안 됨</string>
+  <string name="wake_chip_on">웨이크워드 켜짐</string>
+  <string name="wake_chip_off">웨이크워드 꺼짐</string>
+  <string name="favorite_subtitle">가장 빠른 도착 확인</string>
+
+  <string name="log_section_title">디버그 로그 보기</string>
+  <string name="log_label_utterance">인식된 문장</string>
+  <string name="log_label_parsed_intent">파싱 결과</string>
+  <string name="log_label_response">응답</string>
+  <string name="log_label_error">오류</string>
+  <string name="log_value_none">(없음)</string>
+  <string name="log_value_unknown_error">알 수 없는 오류</string>
+  <string name="log_empty">아직 로그가 없어요</string>
+</resources>

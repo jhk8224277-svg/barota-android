@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+  <!-- Android 11(API 30)+ 패키지 가시성 제한 대응 — 이게 없으면 SpeechRecognizer가
+       음성인식 서비스를 찾지 못해 startListening() 이후 아무 콜백도 안 옴(조용히 멈춤). -->
+  <queries>
+    <intent>
+      <action android:name="android.speech.RecognitionService" />
+    </intent>
+  </queries>
+
+  <uses-permission android:name="android.permission.INTERNET" />
+  <uses-permission android:name="android.permission.RECORD_AUDIO" />
+  <!-- API 31+ 런타임 권한. 그 이하 버전은 아래 BLUETOOTH/BLUETOOTH_ADMIN(설치시 자동 부여)로 대체. -->
+  <uses-permission android:name="android.permission.BLUETOOTH_CONNECT" />
+  <uses-permission android:name="android.permission.BLUETOOTH" android:maxSdkVersion="30" />
+  <uses-permission android:name="android.permission.BLUETOOTH_ADMIN" android:maxSdkVersion="30" />
+  <uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS" />
+  <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+  <!-- 웨이크워드 서비스가 화면이 꺼진 백그라운드 상태에서도 목적지 안내용 위치를 가져오려면
+       "항상 허용"이 필요하다 — ACCESS_FINE_LOCATION만으로는 앱이 화면에 보일 때만 동작. -->
+  <uses-permission android:name="android.permission.ACCESS_BACKGROUND_LOCATION" />
+  <!-- 웨이크워드 상시 대기(WakeWordService)가 앱을 안 열어도 백그라운드에서 마이크를 계속 쓰기 위함. -->
+  <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+  <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MICROPHONE" />
+  <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+  <!-- Meta Wearables Device Access Toolkit(안경 카메라 스트리밍)용. CAMERA는 Mock Device Kit로
+       폰 카메라를 대체 피드로 쓸 때만 필요 — 실제 안경 카메라 스트림 자체엔 안 쓰인다. -->
+  <uses-permission android:name="android.permission.CAMERA" />
+  <uses-feature android:name="android.hardware.camera" android:required="false" />
+
+  <application
+      android:allowBackup="true"
+      android:icon="@drawable/ic_launcher"
+      android:label="@string/app_name"
+      android:networkSecurityConfig="@xml/network_security_config"
+      android:theme="@style/Theme.Barota">
+
+    <!-- Developer Mode에서는 앱 심사/배포 채널이 필요 없어 값이 실제로 검증되지 않는다 —
+         공식 문서상 0으로 둬도 됨("or simply use 0"). 배포 단계에서는 Wearables Developer
+         Center에서 발급받은 실제 값으로 교체해야 한다. -->
+    <meta-data android:name="com.meta.wearable.mwdat.APPLICATION_ID" android:value="0" />
+    <meta-data android:name="com.meta.wearable.mwdat.CLIENT_TOKEN" android:value="0" />
+
+    <activity
+        android:name=".MainActivity"
+        android:exported="true"
+        android:launchMode="singleTask">
+      <intent-filter>
+        <action android:name="android.intent.action.MAIN" />
+        <category android:name="android.intent.category.LAUNCHER" />
+      </intent-filter>
+      <!-- 기본 비서 앱으로 등록하면 전원 버튼 길게 누르기로 이 액티비티가 뜬다 —
+           화면을 켜고 앱을 찾아 누르는 과정 없이 바로 음성 질의를 시작하기 위함. -->
+      <intent-filter>
+        <action android:name="android.intent.action.ASSIST" />
+        <category android:name="android.intent.category.DEFAULT" />
+      </intent-filter>
+      <!-- Meta AI 앱이 등록/권한 플로우를 마친 뒤 이 앱으로 돌아오기 위한 콜백. -->
+      <intent-filter>
+        <action android:name="android.intent.action.VIEW" />
+        <category android:name="android.intent.category.DEFAULT" />
+        <category android:name="android.intent.category.BROWSABLE" />
+        <data android:scheme="barota" />
+      </intent-filter>
+    </activity>
+
+    <service
+        android:name=".feature.wakeword.WakeWordService"
+        android:exported="false"
+        android:foregroundServiceType="microphone" />
+  </application>
+</manifest>

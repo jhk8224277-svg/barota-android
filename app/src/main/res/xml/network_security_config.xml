@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Android는 API 28+부터 기본적으로 평문 HTTP(cleartext)를 차단한다.
+  서울시 버스/지하철 Open API가 둘 다 https가 아니라 http만 제공하므로,
+  usesCleartextTraffic 전역 허용 대신 이 두 도메인에만 한정해서 예외를 둔다.
+-->
+<network-security-config>
+  <domain-config cleartextTrafficPermitted="true">
+    <domain includeSubdomains="true">ws.bus.go.kr</domain>
+    <domain includeSubdomains="true">swopenapi.seoul.go.kr</domain>
+  </domain-config>
+</network-security-config>
